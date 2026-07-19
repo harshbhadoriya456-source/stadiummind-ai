@@ -119,3 +119,4 @@ npm run dev
 ---
 
 # 🔗 Live Demo
+https://stadiummind-ai-nu.vercel.app/
