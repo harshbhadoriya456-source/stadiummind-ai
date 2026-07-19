@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@100;300;400;500;700&family=Cinzel+Decorative:wght@400;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Sora", "Space Grotesk", sans-serif;
+  --font-decorative: "Cinzel Decorative", serif;
+  --font-calligraphy: "Pinyon Script", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-bg-stadium: #05070D;
+  --color-cyan-glow: #00E5FF;
+  --color-green-glow: #00FF9C;
+  --color-orange-glow: #FFA726;
+  --color-red-glow: #FF5A5A;
+}
+
+/* Base resets & Cinematic Ambient Layout */
+html, body {
+  background-color: #05070D;
+  color: #F3F4F6;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Animations */
+@keyframes aurora-shift {
+  0% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(40px, -60px) rotate(180deg); }
+  100% { transform: translate(0px, 0px) rotate(360deg); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.02); filter: brightness(1.2); }
+}
+
+@keyframes subtle-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.5deg); }
+}
+
+@keyframes particle-drift {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-120px) translateX(20px); opacity: 0; }
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-panel-heavy {
+  background: rgba(5, 7, 13, 0.85);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Glow Borders and Lights */
+.border-gradient-glow {
+  position: relative;
+}
+
+.border-gradient-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(255,255,255,0.12), rgba(255,255,255,0.01));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.08), inset 0 1px 2px rgba(0, 229, 255, 0.15);
+}
+
+.glow-green {
+  box-shadow: 0 0 30px rgba(0, 255, 156, 0.08), inset 0 1px 2px rgba(0, 255, 156, 0.15);
+}
+
+.glow-orange {
+  box-shadow: 0 0 30px rgba(255, 167, 38, 0.08), inset 0 1px 2px rgba(255, 167, 38, 0.15);
+}
+
+.glow-red {
+  box-shadow: 0 0 30px rgba(255, 90, 90, 0.08), inset 0 1px 2px rgba(255, 90, 90, 0.15);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 12px rgba(0, 255, 156, 0.4);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 12px rgba(192, 132, 252, 0.4);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.005);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+

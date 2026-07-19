@@ -1,0 +1,6 @@
+{
+  "name": "StadiumMind AI",
+  "description": "Autonomous Stadium Command Center for FIFA World Cup 2026",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
